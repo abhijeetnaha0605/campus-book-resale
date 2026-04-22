@@ -92,4 +92,4 @@ campus-book-resale/
 
 ---
 
-*Built with SAP CAP, OData v4, SQLite/HANA | Author: Aviskha Dey | KIIT Bhubaneswar*
+*Built with SAP CAP, OData v4, SQLite/HANA | Author: Abhijeet Naha | KIIT Bhubaneswar*
