@@ -1,0 +1,6 @@
+ID,studentCode,name,rollNumber,email,phone,department,semester,totalSold,totalEarned,rating,status
+s100000000000000000000000000000001,ST001,Rohan Mehta,22CS001,rohan.mehta@kiit.ac.in,9876500001,Computer Science,6,0,0.00,4.8,ACTIVE
+s100000000000000000000000000000002,ST002,Sneha Patel,22CS045,sneha.patel@kiit.ac.in,9876500002,Computer Science,6,0,0.00,4.9,ACTIVE
+s100000000000000000000000000000003,ST003,Arjun Das,21EC012,arjun.das@kiit.ac.in,9876500003,Electronics,7,0,0.00,4.7,ACTIVE
+s100000000000000000000000000000004,ST004,Priya Singh,22ME034,priya.singh@kiit.ac.in,9876500004,Mechanical,5,0,0.00,5.0,ACTIVE
+s100000000000000000000000000000005,ST005,Rahul Borah,21CS078,rahul.borah@kiit.ac.in,9876500005,Computer Science,7,0,0.00,4.6,ACTIVE

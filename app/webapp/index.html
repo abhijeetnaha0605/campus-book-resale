@@ -1,0 +1,1187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>📚 Campus Book Resale — P2P System</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Source+Sans+3:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --ink:      #1c1a16;
+  --paper:    #faf7f2;
+  --cream:    #f2ece0;
+  --warm:     #e8dcc8;
+  --border:   #d4c9b0;
+  --border2:  #c4b898;
+  --muted:    #7a6e5e;
+  --faint:    #b8aa94;
+  --accent:   #8b4513;   /* saddle brown — book spine */
+  --accent2:  #c0622a;   /* warm orange */
+  --gold:     #c9963a;   /* golden */
+  --green:    #2d6a4f;
+  --red:      #9b2335;
+  --blue:     #2c5f8a;
+  --purple:   #6b3fa0;
+  --nav-act:  #f0e6d0;
+  --card-bg:  #fffdf9;
+  --serif:    'Playfair Display', Georgia, serif;
+  --sans:     'Source Sans 3', sans-serif;
+  --mono:     'JetBrains Mono', monospace;
+  --r:        8px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--sans);background:var(--paper);color:var(--ink);min-height:100vh;font-size:14px;line-height:1.5}
+
+/* ── Layout ── */
+.shell{display:flex;min-height:100vh}
+.sidebar{width:230px;background:#fff;border-right:1px solid var(--border);flex-shrink:0;position:sticky;top:0;height:100vh;overflow-y:auto;display:flex;flex-direction:column}
+.main{flex:1;min-width:0}
+
+/* ── Sidebar ── */
+.logo{padding:20px;border-bottom:1px solid var(--border)}
+.logo-icon{font-size:28px;line-height:1}
+.logo-title{font-family:var(--serif);font-size:17px;color:var(--accent);line-height:1.2;margin-top:4px}
+.logo-sub{font-size:10px;color:var(--muted);letter-spacing:.04em;margin-top:2px;font-family:var(--mono)}
+.nav-section{padding:14px 16px 4px;font-size:10px;color:var(--faint);text-transform:uppercase;letter-spacing:.1em;font-family:var(--mono)}
+.nav-item{display:flex;align-items:center;gap:9px;padding:9px 14px;cursor:pointer;color:var(--muted);font-size:13px;border-radius:var(--r);margin:1px 8px;transition:all .15s;font-family:var(--sans)}
+.nav-item:hover{background:var(--cream);color:var(--ink)}
+.nav-item.active{background:var(--nav-act);color:var(--accent);font-weight:600}
+.nav-badge{margin-left:auto;background:var(--accent);color:#fff;font-size:10px;font-family:var(--mono);padding:1px 7px;border-radius:10px;font-weight:600}
+.sidebar-footer{margin-top:auto;padding:16px;border-top:1px solid var(--border)}
+.sidebar-footer p{font-size:10px;color:var(--faint);font-family:var(--mono);line-height:1.6}
+
+/* ── Topbar ── */
+.topbar{display:flex;align-items:center;justify-content:space-between;padding:16px 28px;border-bottom:1px solid var(--border);background:#fff;position:sticky;top:0;z-index:10}
+.page-title{font-family:var(--serif);font-size:22px;color:var(--ink)}
+.page-sub{font-size:11px;color:var(--muted);margin-top:2px;font-family:var(--mono)}
+.topbar-right{display:flex;gap:10px;align-items:center}
+
+/* ── Buttons ── */
+.btn{display:inline-flex;align-items:center;gap:7px;padding:8px 16px;border-radius:var(--r);font-size:13px;font-family:var(--sans);font-weight:500;cursor:pointer;border:none;transition:all .15s}
+.btn-primary{background:var(--accent);color:#fff}
+.btn-primary:hover{background:var(--accent2)}
+.btn-ghost{background:transparent;color:var(--muted);border:1px solid var(--border2)}
+.btn-ghost:hover{background:var(--cream);color:var(--ink)}
+.btn-green{background:#dcf5e9;color:var(--green);border:1px solid #b2dfca}
+.btn-green:hover{background:#c5efd9}
+.btn-red{background:#fce4e4;color:var(--red);border:1px solid #f0b8b8}
+.btn-sm{padding:5px 12px;font-size:12px}
+
+/* ── Content ── */
+.content{padding:24px 28px}
+
+/* ── Info banner ── */
+.info-banner{background:linear-gradient(135deg,#fdf6e9,#fdf0dc);border:1px solid #e8d5a3;border-radius:var(--r);padding:12px 16px;margin-bottom:20px;font-size:12px;color:#6b4f1a;line-height:1.6}
+.info-banner strong{color:var(--accent)}
+
+/* ── KPI cards ── */
+.kpi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:12px;margin-bottom:24px}
+.kpi{background:var(--card-bg);border:1px solid var(--border);border-radius:var(--r);padding:16px;position:relative;overflow:hidden}
+.kpi::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:var(--border2)}
+.kpi.accent::before{background:var(--accent)}
+.kpi.gold::before{background:var(--gold)}
+.kpi.green::before{background:var(--green)}
+.kpi-label{font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;font-family:var(--mono);margin-bottom:8px}
+.kpi-value{font-family:var(--serif);font-size:26px;color:var(--ink);line-height:1}
+.kpi.accent .kpi-value{color:var(--accent)}
+.kpi.gold .kpi-value{color:var(--gold)}
+.kpi.green .kpi-value{color:var(--green)}
+.kpi-sub{font-size:11px;color:var(--muted);margin-top:6px}
+
+/* ── Cards / Tables ── */
+.card{background:var(--card-bg);border:1px solid var(--border);border-radius:var(--r);overflow:hidden;margin-bottom:20px}
+.card-head{display:flex;align-items:center;justify-content:space-between;padding:14px 18px;border-bottom:1px solid var(--border);background:#fffcf7}
+.card-title{font-weight:600;font-size:14px;color:var(--ink);font-family:var(--sans)}
+table{width:100%;border-collapse:collapse}
+th{font-size:10px;color:var(--muted);text-align:left;padding:9px 14px;border-bottom:1px solid var(--border);text-transform:uppercase;letter-spacing:.05em;font-family:var(--mono);font-weight:400;background:#fffcf7}
+td{padding:11px 14px;border-bottom:1px solid var(--border);font-size:13px;vertical-align:middle}
+tr:last-child td{border-bottom:none}
+tr:hover td{background:#fdf9f2}
+.empty-row td{color:var(--faint);font-style:italic;text-align:center;padding:32px;font-family:var(--sans)}
+
+/* ── Status badges ── */
+.badge{display:inline-flex;align-items:center;gap:5px;padding:3px 10px;border-radius:20px;font-size:11px;font-family:var(--mono);font-weight:500;white-space:nowrap}
+.badge::before{content:'';width:5px;height:5px;border-radius:50%;flex-shrink:0}
+.b-pending{background:#fef3cd;color:#856404}.b-pending::before{background:#856404}
+.b-approved{background:#d1f2e0;color:var(--green)}.b-approved::before{background:var(--green)}
+.b-open{background:#dbeafe;color:var(--blue)}.b-open::before{background:var(--blue)}
+.b-posted{background:#d1f2e0;color:var(--green)}.b-posted::before{background:var(--green)}
+.b-matched{background:#d1f2e0;color:var(--green)}.b-matched::before{background:var(--green)}
+.b-variance{background:#fde8e8;color:var(--red)}.b-variance::before{background:var(--red)}
+.b-blocked{background:#fde8e8;color:var(--red)}.b-blocked::before{background:var(--red)}
+.b-paid{background:#d1f2e0;color:var(--green)}.b-paid::before{background:var(--green)}
+.b-rejected{background:#fde8e8;color:var(--red)}.b-rejected::before{background:var(--red)}
+.b-grey{background:var(--cream);color:var(--muted)}.b-grey::before{background:var(--muted)}
+.b-purple{background:#ede9fb;color:var(--purple)}.b-purple::before{background:var(--purple)}
+.b-new{background:#e8f5e9;color:#1b5e20;font-weight:700}
+.b-good{background:#fff8e1;color:#e65100}
+.b-worn{background:#fce4ec;color:#880e4f}
+
+/* ── Modals ── */
+.modal-overlay{display:none;position:fixed;inset:0;background:rgba(28,26,22,.6);z-index:100;justify-content:center;align-items:flex-start;padding:40px 16px;overflow-y:auto;backdrop-filter:blur(2px)}
+.modal-overlay.open{display:flex}
+.modal{background:#fff;border:1px solid var(--border2);border-radius:12px;width:100%;max-width:720px;overflow:hidden;margin:auto;box-shadow:0 20px 60px rgba(0,0,0,.15)}
+.modal-head{display:flex;align-items:flex-start;justify-content:space-between;padding:20px 24px;border-bottom:1px solid var(--border);background:#fffcf7}
+.modal-title{font-family:var(--serif);font-size:20px;color:var(--ink)}
+.modal-step-tag{font-size:10px;color:var(--accent);font-family:var(--mono);background:var(--nav-act);padding:3px 10px;border-radius:20px;border:1px solid var(--border2);margin-top:4px;display:inline-block}
+.modal-body{padding:22px 24px;max-height:65vh;overflow-y:auto}
+.modal-foot{padding:14px 24px;border-top:1px solid var(--border);display:flex;justify-content:flex-end;gap:10px;background:#fffcf7}
+.close-btn{background:none;border:none;color:var(--muted);font-size:22px;cursor:pointer;line-height:1;padding:2px}
+.close-btn:hover{color:var(--ink)}
+
+/* ── Forms ── */
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px}
+.form-row.full{grid-template-columns:1fr}
+.form-row.three{grid-template-columns:1fr 1fr 1fr}
+.form-group{display:flex;flex-direction:column;gap:5px}
+label{font-size:11px;color:var(--muted);font-family:var(--mono);font-weight:500}
+input,select,textarea{background:#fff;border:1px solid var(--border2);color:var(--ink);border-radius:var(--r);padding:9px 12px;font-size:13px;font-family:var(--sans);outline:none;width:100%;transition:border-color .15s}
+input:focus,select:focus,textarea:focus{border-color:var(--accent)}
+select option{background:#fff}
+textarea{resize:vertical;min-height:60px}
+
+/* ── Line items ── */
+.item-line{background:var(--cream);border:1px solid var(--border);border-radius:var(--r);padding:14px;margin-bottom:10px}
+.item-line-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.line-num{font-size:10px;font-family:var(--mono);color:var(--accent);background:var(--nav-act);padding:2px 8px;border-radius:4px;border:1px solid var(--border2)}
+.remove-line{background:none;border:none;color:var(--faint);cursor:pointer;font-size:18px}
+.remove-line:hover{color:var(--red)}
+.line-total{font-size:12px;color:var(--accent);font-family:var(--mono);font-weight:600;margin-top:8px;text-align:right}
+
+/* ── Condition pills ── */
+.cond-row{display:flex;gap:8px;flex-wrap:wrap}
+.cond-pill{padding:5px 14px;border-radius:20px;border:1.5px solid var(--border2);background:#fff;cursor:pointer;font-size:12px;font-family:var(--mono);font-weight:500;color:var(--muted);transition:all .15s}
+.cond-pill:hover{border-color:var(--accent);color:var(--accent)}
+.cond-pill.selected-NEW{background:#e8f5e9;color:#1b5e20;border-color:#1b5e20}
+.cond-pill.selected-GOOD{background:#fff8e1;color:#e65100;border-color:#e65100}
+.cond-pill.selected-WORN{background:#fce4ec;color:#880e4f;border-color:#880e4f}
+
+/* ── Pricing preview ── */
+.pricing-preview{background:#fff;border:1px solid var(--border);border-radius:var(--r);padding:10px 14px;margin-top:8px;display:none}
+.pricing-preview.show{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.price-box{text-align:center}
+.price-box .pl{font-size:10px;color:var(--muted);font-family:var(--mono);margin-bottom:3px}
+.price-box .pv{font-size:14px;font-weight:600;color:var(--accent);font-family:var(--mono)}
+
+/* ── Document flow ── */
+.doc-flow{display:flex;align-items:center;overflow-x:auto;padding:16px 0;gap:0}
+.flow-node-wrap{display:flex;flex-direction:column;align-items:center;min-width:130px}
+.flow-node{width:46px;height:46px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:18px;border:2px solid var(--border);background:var(--cream);flex-shrink:0}
+.flow-node.done{border-color:var(--green);background:#d1f2e0}
+.flow-node.active{border-color:var(--accent);background:var(--nav-act)}
+.flow-line{flex:1;height:2px;background:var(--border);min-width:30px;margin-bottom:26px}
+.flow-line.done{background:var(--green)}
+.flow-label{font-size:10px;color:var(--muted);margin-top:7px;font-family:var(--mono);text-align:center}
+.flow-doc{font-size:10px;color:var(--accent);margin-top:2px;font-family:var(--mono);text-align:center}
+
+/* ── Profit table ── */
+.profit-row td:last-child{color:var(--green);font-family:var(--mono);font-weight:600}
+
+/* ── Toast ── */
+.toast{position:fixed;bottom:24px;right:24px;background:#fff;border:1px solid var(--border2);border-radius:var(--r);padding:14px 18px;font-size:13px;display:none;z-index:200;max-width:340px;box-shadow:0 8px 30px rgba(0,0,0,.12);animation:slideUp .2s ease}
+.toast.show{display:flex;align-items:flex-start;gap:10px}
+.toast.success{border-color:#86c9a1}
+.toast.error{border-color:#f0b8b8}
+@keyframes slideUp{from{transform:translateY(8px);opacity:0}to{transform:translateY(0);opacity:1}}
+
+/* ── Page routing ── */
+.page{display:none}
+.page.active{display:block}
+
+/* ── Mono/value ── */
+.val{font-family:var(--mono);font-size:12px}
+.val-big{font-family:var(--mono);font-size:13px;color:var(--accent);font-weight:600}
+.text-green{color:var(--green)}
+.text-red{color:var(--red)}
+.text-muted{color:var(--muted)}
+.mono{font-family:var(--mono)}
+.sep{border:none;border-top:1px solid var(--border);margin:16px 0}
+
+/* ── Scrollbar ── */
+::-webkit-scrollbar{width:6px;height:6px}
+::-webkit-scrollbar-track{background:var(--cream)}
+::-webkit-scrollbar-thumb{background:var(--border2);border-radius:3px}
+</style>
+</head>
+<body>
+<div class="shell">
+
+<!-- ── Sidebar ── -->
+<aside class="sidebar">
+  <div class="logo">
+    <div class="logo-icon">📚</div>
+    <div class="logo-title">Campus Book Resale</div>
+    <div class="logo-sub">P2P Procurement System</div>
+  </div>
+  <div class="nav-section">Workflow</div>
+  <div class="nav-item active" onclick="nav('dashboard',this)">🏠&nbsp; Dashboard</div>
+  <div class="nav-item" onclick="nav('pr',this)">📋&nbsp; Book Requests <span class="nav-badge" id="pr-badge">0</span></div>
+  <div class="nav-item" onclick="nav('po',this)">📄&nbsp; Purchase Orders</div>
+  <div class="nav-item" onclick="nav('gr',this)">📦&nbsp; Goods Receipt</div>
+  <div class="nav-item" onclick="nav('invoice',this)">💰&nbsp; Student Payments</div>
+  <div class="nav-section">Catalogue</div>
+  <div class="nav-item" onclick="nav('students',this)">🎓&nbsp; Students (Vendors)</div>
+  <div class="nav-item" onclick="nav('books',this)">📖&nbsp; Books (Materials)</div>
+  <div class="nav-item" onclick="nav('pricing',this)">🏷️&nbsp; Pricing (Info Records)</div>
+  <div class="nav-section">Analytics</div>
+  <div class="nav-item" onclick="nav('inventory',this)">📦&nbsp; Resale Inventory</div>
+  <div class="nav-item" onclick="nav('profit',this)">📊&nbsp; Profit Report</div>
+  <div class="nav-item" onclick="nav('audit',this)">🔍&nbsp; Audit Trail</div>
+  <div class="sidebar-footer">
+    <p>SAP Concept: P2P → P2R<br>Students = Vendors<br>Books = Materials</p>
+  </div>
+</aside>
+
+<div class="main">
+
+<!-- ══ DASHBOARD ══ -->
+<div id="page-dashboard" class="page active">
+  <div class="topbar">
+    <div><div class="page-title">Procurement Dashboard</div><div class="page-sub">Campus Book Resale System — Semester Overview</div></div>
+    <div class="topbar-right"><button class="btn btn-primary" onclick="openModal('modal-pr')">+ New Book Request</button></div>
+  </div>
+  <div class="content">
+    <div class="info-banner">📌 <strong>How it works:</strong> Student lists book → Condition evaluated → Info Record price auto-fills → PR raised → PO to best student (Source List) → Receive books (GR mvt 101) → Pay student (MIRO). <strong>Students = Vendors. Books = Materials.</strong></div>
+    <div class="kpi-grid" id="kpi-grid">
+      <div class="kpi accent"><div class="kpi-label">Book Requests</div><div class="kpi-value" id="k-prs">—</div><div class="kpi-sub">Purchase Requisitions</div></div>
+      <div class="kpi"><div class="kpi-label">Pending Approval</div><div class="kpi-value" id="k-pending" style="color:var(--gold)">—</div><div class="kpi-sub">Awaiting review</div></div>
+      <div class="kpi"><div class="kpi-label">Purchase Orders</div><div class="kpi-value" id="k-pos">—</div><div class="kpi-sub">Issued to students</div></div>
+      <div class="kpi"><div class="kpi-label">Books Received</div><div class="kpi-value" id="k-grs">—</div><div class="kpi-sub">GRs posted</div></div>
+      <div class="kpi"><div class="kpi-label">Pending Payments</div><div class="kpi-value" id="k-invs" style="color:var(--gold)">—</div><div class="kpi-sub">Student payouts</div></div>
+      <div class="kpi gold"><div class="kpi-label">Total Spent (₹)</div><div class="kpi-value" id="k-spend">—</div><div class="kpi-sub">Paid to students</div></div>
+      <div class="kpi green"><div class="kpi-label">Potential Profit (₹)</div><div class="kpi-value" id="k-profit">—</div><div class="kpi-sub">Resale minus buy</div></div>
+      <div class="kpi"><div class="kpi-label">Active Students</div><div class="kpi-value" id="k-students">—</div><div class="kpi-sub">Registered sellers</div></div>
+    </div>
+
+    <!-- P2P Flow diagram -->
+    <div class="card">
+      <div class="card-head"><span class="card-title">📐 P2P → P2R Document Flow (Campus Book Resale)</span></div>
+      <div style="padding:20px">
+        <div class="doc-flow">
+          <div class="flow-node-wrap"><div class="flow-node active">📋</div><div class="flow-label">Book Request<br>PR</div><div class="flow-doc">ME51N</div></div>
+          <div class="flow-line done"></div>
+          <div class="flow-node-wrap"><div class="flow-node active">✅</div><div class="flow-label">Approve<br>PR</div><div class="flow-doc">ME29N</div></div>
+          <div class="flow-line done"></div>
+          <div class="flow-node-wrap"><div class="flow-node active">📄</div><div class="flow-label">Purchase<br>Order</div><div class="flow-doc">ME21N</div></div>
+          <div class="flow-line done"></div>
+          <div class="flow-node-wrap"><div class="flow-node active">📦</div><div class="flow-label">Receive<br>Books</div><div class="flow-doc">MIGO 101</div></div>
+          <div class="flow-line done"></div>
+          <div class="flow-node-wrap"><div class="flow-node active">💰</div><div class="flow-label">Pay<br>Student</div><div class="flow-doc">MIRO</div></div>
+          <div class="flow-line done"></div>
+          <div class="flow-node-wrap"><div class="flow-node active">🏷️</div><div class="flow-label">Resale<br>Inventory</div><div class="flow-doc">Profit</div></div>
+        </div>
+        <!-- SAP Mapping Table -->
+        <table style="margin-top:12px">
+          <thead><tr><th>Real Life</th><th>SAP Concept</th><th>T-Code</th><th>In This Project</th></tr></thead>
+          <tbody>
+            <tr><td>Student selling book</td><td>Vendor</td><td class="mono">XK01</td><td>Students master data</td></tr>
+            <tr><td>Book buyer (resale shop)</td><td>Company / Purchasing Org</td><td class="mono">—</td><td>Campus Book Store</td></tr>
+            <tr><td>Book listing by condition</td><td>Material + Info Record</td><td class="mono">MM01 + ME11</td><td>Books + PricingConditions</td></tr>
+            <tr><td>Condition-based price</td><td>Pricing Conditions</td><td class="mono">ME11</td><td>NEW=80%, GOOD=60%, WORN=40%</td></tr>
+            <tr><td>Preferred student seller</td><td>Source List</td><td class="mono">ME01</td><td>SourceList entity</td></tr>
+            <tr><td>Buying request raised</td><td>Purchase Requisition</td><td class="mono">ME51N</td><td>Book Purchase Request</td></tr>
+            <tr><td>Agreement with student</td><td>Purchase Order</td><td class="mono">ME21N</td><td>Purchase Order to student</td></tr>
+            <tr><td>Books physically received</td><td>Goods Receipt</td><td class="mono">MIGO</td><td>GR mvt type 101</td></tr>
+            <tr><td>Student gets paid</td><td>Invoice / MIRO</td><td class="mono">MIRO</td><td>Student Payment Invoice</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Recent Audit -->
+    <div class="card">
+      <div class="card-head"><span class="card-title">🔍 Recent Activity</span><button class="btn btn-ghost btn-sm" onclick="loadDashboard()">↻</button></div>
+      <table><thead><tr><th>Time</th><th>Doc</th><th>Number</th><th>Action</th><th>By</th><th>Description</th></tr></thead>
+      <tbody id="audit-recent"><tr class="empty-row"><td colspan="6">No activity yet — raise your first Book PR to get started</td></tr></tbody></table>
+    </div>
+  </div>
+</div>
+
+<!-- ══ BOOK REQUESTS (PR) ══ -->
+<div id="page-pr" class="page">
+  <div class="topbar">
+    <div><div class="page-title">Book Purchase Requests</div><div class="page-sub">Step 1 of 5 — ME51N equivalent</div></div>
+    <div class="topbar-right"><button class="btn btn-primary" onclick="openModal('modal-pr')">+ New Request</button></div>
+  </div>
+  <div class="content">
+    <div class="info-banner">📋 A <strong>Book Purchase Request</strong> is an internal request to buy specific books from students. Like SAP <strong>ME51N</strong>. Once approved, it becomes a PO issued to the student-vendor.</div>
+    <div class="card">
+      <div class="card-head"><span class="card-title">All Book Purchase Requests</span><button class="btn btn-ghost btn-sm" onclick="loadPRs()">↻</button></div>
+      <table><thead><tr><th>PR No.</th><th>Date</th><th>Requested By</th><th>Semester</th><th>Books</th><th>Total (₹)</th><th>Status</th><th>Actions</th></tr></thead>
+      <tbody id="pr-table"><tr class="empty-row"><td colspan="8">Loading…</td></tr></tbody></table>
+    </div>
+  </div>
+</div>
+
+<!-- ══ PURCHASE ORDERS ══ -->
+<div id="page-po" class="page">
+  <div class="topbar"><div><div class="page-title">Purchase Orders</div><div class="page-sub">Step 3 of 5 — ME21N equivalent</div></div></div>
+  <div class="content">
+    <div class="info-banner">📄 <strong>Purchase Order</strong> is issued to the student (vendor) with agreed price per condition. Like SAP <strong>ME21N</strong>. The student brings books to the collection point on the agreed date.</div>
+    <div class="card">
+      <div class="card-head"><span class="card-title">All Purchase Orders</span><button class="btn btn-ghost btn-sm" onclick="loadPOs()">↻</button></div>
+      <table><thead><tr><th>PO No.</th><th>Date</th><th>Student</th><th>Collection Date</th><th>Total (₹)</th><th>GR</th><th>Invoice</th><th>Status</th><th>Actions</th></tr></thead>
+      <tbody id="po-table"><tr class="empty-row"><td colspan="9">Loading…</td></tr></tbody></table>
+    </div>
+  </div>
+</div>
+
+<!-- ══ GOODS RECEIPT ══ -->
+<div id="page-gr" class="page">
+  <div class="topbar"><div><div class="page-title">Goods Receipt</div><div class="page-sub">Step 4 of 5 — MIGO Movement Type 101</div></div></div>
+  <div class="content">
+    <div class="info-banner">📦 <strong>Goods Receipt</strong> records books physically received from the student. SAP <strong>MIGO mvt 101</strong>. Condition is re-verified, rejected books returned. Stock increases. Accounting: Dr. Inventory / Cr. GR-IR Clearing.</div>
+    <div class="card">
+      <div class="card-head"><span class="card-title">All Goods Receipts</span><button class="btn btn-ghost btn-sm" onclick="loadGRs()">↻</button></div>
+      <table><thead><tr><th>GR No.</th><th>Date</th><th>PO No.</th><th>Student</th><th>Received By</th><th>Mvt Type</th><th>Total (₹)</th><th>Status</th></tr></thead>
+      <tbody id="gr-table"><tr class="empty-row"><td colspan="8">Loading…</td></tr></tbody></table>
+    </div>
+  </div>
+</div>
+
+<!-- ══ INVOICES ══ -->
+<div id="page-invoice" class="page">
+  <div class="topbar"><div><div class="page-title">Student Payments</div><div class="page-sub">Step 5 of 5 — MIRO equivalent</div></div></div>
+  <div class="content">
+    <div class="info-banner">💰 <strong>Student Payment Invoice (MIRO)</strong> — 3-way match: PO price = GR qty = invoice. If a student demands more than agreed price, SAP flags a <strong>price variance</strong> and auto-blocks payment.</div>
+    <div class="card">
+      <div class="card-head"><span class="card-title">All Payment Invoices</span><button class="btn btn-ghost btn-sm" onclick="loadInvoices()">↻</button></div>
+      <table><thead><tr><th>Invoice No.</th><th>Date</th><th>Student</th><th>PO No.</th><th>Amount (₹)</th><th>Mode</th><th>Match</th><th>Status</th><th>Due</th><th>Actions</th></tr></thead>
+      <tbody id="invoice-table"><tr class="empty-row"><td colspan="10">Loading…</td></tr></tbody></table>
+    </div>
+  </div>
+</div>
+
+<!-- ══ STUDENTS ══ -->
+<div id="page-students" class="page">
+  <div class="topbar"><div><div class="page-title">Students — Vendor Master</div><div class="page-sub">SAP equivalent: XK01 Vendor Master</div></div></div>
+  <div class="content">
+    <div class="card">
+      <div class="card-head"><span class="card-title">Registered Student Sellers</span><button class="btn btn-ghost btn-sm" onclick="loadStudents()">↻</button></div>
+      <table><thead><tr><th>Code</th><th>Name</th><th>Roll No.</th><th>Department</th><th>Sem</th><th>Books Sold</th><th>Total Earned (₹)</th><th>Rating</th><th>Status</th></tr></thead>
+      <tbody id="students-table"><tr class="empty-row"><td colspan="9">Loading…</td></tr></tbody></table>
+    </div>
+  </div>
+</div>
+
+<!-- ══ BOOKS ══ -->
+<div id="page-books" class="page">
+  <div class="topbar"><div><div class="page-title">Books — Material Master</div><div class="page-sub">SAP equivalent: MM01 Material Master</div></div></div>
+  <div class="content">
+    <div class="card">
+      <div class="card-head"><span class="card-title">Book Catalogue</span><button class="btn btn-ghost btn-sm" onclick="loadBooks()">↻</button></div>
+      <table><thead><tr><th>ISBN</th><th>Title</th><th>Author</th><th>Subject</th><th>Sem</th><th>MRP (₹)</th><th>Stock</th><th>Purchased</th><th>Status</th></tr></thead>
+      <tbody id="books-table"><tr class="empty-row"><td colspan="9">Loading…</td></tr></tbody></table>
+    </div>
+  </div>
+</div>
+
+<!-- ══ PRICING / INFO RECORDS ══ -->
+<div id="page-pricing" class="page">
+  <div class="topbar"><div><div class="page-title">Condition Pricing — Info Records</div><div class="page-sub">SAP equivalent: ME11 Purchasing Info Record</div></div></div>
+  <div class="content">
+    <div class="info-banner">🏷️ <strong>Info Record (ME11)</strong> stores the agreed price for a material-vendor combination. Here, it stores the buy/resell price per book per condition. Prices auto-fill in PO based on condition selected.</div>
+    <!-- Pricing calculator -->
+    <div class="card">
+      <div class="card-head"><span class="card-title">📐 Condition Pricing Calculator</span></div>
+      <div style="padding:20px">
+        <div class="form-row">
+          <div class="form-group"><label>Select Book</label><select id="calc-book" onchange="calcPreview()"><option value="">-- Select Book --</option></select></div>
+          <div class="form-group"><label>Condition</label>
+            <div class="cond-row" style="margin-top:4px">
+              <div class="cond-pill" onclick="selectCalcCond('NEW',this)">📗 NEW</div>
+              <div class="cond-pill" onclick="selectCalcCond('GOOD',this)">📙 GOOD</div>
+              <div class="cond-pill" onclick="selectCalcCond('WORN',this)">📕 WORN</div>
+            </div>
+          </div>
+        </div>
+        <div id="calc-preview" class="pricing-preview">
+          <div class="price-box"><div class="pl">MRP</div><div class="pv" id="cp-mrp">—</div></div>
+          <div class="price-box"><div class="pl">Buy Price</div><div class="pv" id="cp-buy" style="color:var(--red)">—</div></div>
+          <div class="price-box"><div class="pl">Resell Price</div><div class="pv" id="cp-resell" style="color:var(--green)">—</div></div>
+          <div class="price-box"><div class="pl">Profit/copy</div><div class="pv" id="cp-margin" style="color:var(--gold)">—</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-head"><span class="card-title">Pricing Matrix (All conditions)</span></div>
+      <table>
+        <thead><tr><th>Book Title</th><th>MRP (₹)</th><th>NEW (80%) Buy</th><th>GOOD (60%) Buy</th><th>WORN (40%) Buy</th><th>NEW Resell</th><th>GOOD Resell</th><th>WORN Resell</th></tr></thead>
+        <tbody id="pricing-table"><tr class="empty-row"><td colspan="8">Loading…</td></tr></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- ══ RESALE INVENTORY ══ -->
+<div id="page-inventory" class="page">
+  <div class="topbar"><div><div class="page-title">Resale Inventory</div><div class="page-sub">Books in stock — ready for resale to juniors</div></div></div>
+  <div class="content">
+    <div class="card">
+      <div class="card-head"><span class="card-title">Available Inventory</span><button class="btn btn-ghost btn-sm" onclick="loadInventory()">↻</button></div>
+      <table><thead><tr><th>Book Title</th><th>Condition</th><th>Qty</th><th>Buy Price (₹)</th><th>Resale Price (₹)</th><th>Margin/copy (₹)</th><th>Total Potential (₹)</th><th>Status</th></tr></thead>
+      <tbody id="inventory-table"><tr class="empty-row"><td colspan="8">Loading…</td></tr></tbody></table>
+    </div>
+  </div>
+</div>
+
+<!-- ══ PROFIT REPORT ══ -->
+<div id="page-profit" class="page">
+  <div class="topbar"><div><div class="page-title">Profit Report</div><div class="page-sub">Buy price vs resale price — margin analysis</div></div></div>
+  <div class="content">
+    <div class="card">
+      <div class="card-head"><span class="card-title">📊 Profit Margin Analysis</span><button class="btn btn-ghost btn-sm" onclick="loadProfit()">↻</button></div>
+      <table>
+        <thead><tr><th>Book</th><th>Condition</th><th>Qty</th><th>Buy Price (₹)</th><th>Resale Price (₹)</th><th>Margin/Copy (₹)</th><th>Total Profit (₹)</th></tr></thead>
+        <tbody id="profit-table" class="profit-row"><tr class="empty-row"><td colspan="7">No inventory data yet</td></tr></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- ══ AUDIT ══ -->
+<div id="page-audit" class="page">
+  <div class="topbar"><div><div class="page-title">Audit Trail</div><div class="page-sub">FBL1N equivalent — complete document log</div></div></div>
+  <div class="content">
+    <div class="card">
+      <div class="card-head"><span class="card-title">All System Events</span><button class="btn btn-ghost btn-sm" onclick="loadAudit()">↻</button></div>
+      <table><thead><tr><th>Timestamp</th><th>Doc Type</th><th>Doc No.</th><th>Action</th><th>By</th><th>Description</th></tr></thead>
+      <tbody id="audit-table"><tr class="empty-row"><td colspan="6">Loading…</td></tr></tbody></table>
+    </div>
+  </div>
+</div>
+
+</div><!-- /main -->
+</div><!-- /shell -->
+
+<!-- ══ MODAL: New Book PR ══ -->
+<div class="modal-overlay" id="modal-pr">
+  <div class="modal">
+    <div class="modal-head">
+      <div>
+        <div class="modal-title">New Book Purchase Request</div>
+        <span class="modal-step-tag">Step 1 — ME51N</span>
+        <div style="font-size:12px;color:var(--muted);margin-top:4px">Request to buy books from student sellers</div>
+      </div>
+      <button class="close-btn" onclick="closeModal('modal-pr')">×</button>
+    </div>
+    <div class="modal-body">
+      <div class="form-row">
+        <div class="form-group"><label>Requested By *</label><input id="pr-by" value="Library Procurement Team" placeholder="Name or dept"></div>
+        <div class="form-group"><label>Target Semester *</label><select id="pr-sem"><option value="3">Semester 3</option><option value="4">Semester 4</option><option value="5" selected>Semester 5</option><option value="6">Semester 6</option></select></div>
+      </div>
+      <div class="form-row full">
+        <div class="form-group"><label>Purpose</label><input id="pr-purpose" value="Procure used textbooks for resale to incoming semester students"></div>
+      </div>
+      <hr class="sep">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px">
+        <span style="font-weight:600;font-size:13px">Book Line Items</span>
+        <button class="btn btn-ghost btn-sm" onclick="addPRLine()">+ Add Book</button>
+      </div>
+      <div id="pr-lines"></div>
+    </div>
+    <div class="modal-foot">
+      <button class="btn btn-ghost" onclick="closeModal('modal-pr')">Cancel</button>
+      <button class="btn btn-primary" onclick="submitPR()">Submit Request →</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══ MODAL: Approve PR ══ -->
+<div class="modal-overlay" id="modal-approve">
+  <div class="modal" style="max-width:480px">
+    <div class="modal-head"><div class="modal-title">Approve Book Request</div><button class="close-btn" onclick="closeModal('modal-approve')">×</button></div>
+    <div class="modal-body">
+      <div id="approve-summary" style="margin-bottom:14px"></div>
+      <div class="form-group" style="margin-bottom:12px"><label>Approved By *</label><input id="approve-by" value="Dr. S. Mishra (Library Head)"></div>
+      <div class="form-group"><label>Remarks</label><textarea id="approve-remarks">Approved for semester resale programme. Budget cleared.</textarea></div>
+    </div>
+    <div class="modal-foot">
+      <button class="btn btn-red" onclick="doRejectPR()">✗ Reject</button>
+      <button class="btn btn-green" onclick="doApprovePR()">✓ Approve</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══ MODAL: Create PO ══ -->
+<div class="modal-overlay" id="modal-po">
+  <div class="modal">
+    <div class="modal-head">
+      <div>
+        <div class="modal-title">Create Purchase Order</div>
+        <span class="modal-step-tag">Step 3 — ME21N + Source List (ME01)</span>
+      </div>
+      <button class="close-btn" onclick="closeModal('modal-po')">×</button>
+    </div>
+    <div class="modal-body">
+      <div class="form-row">
+        <div class="form-group"><label>Student Seller (Vendor) *</label><select id="po-student"></select></div>
+        <div class="form-group"><label>Collection Date *</label><input id="po-date" type="date"></div>
+      </div>
+      <div class="form-row full">
+        <div class="form-group"><label>Collection Point</label><input id="po-location" value="Library Counter B, Ground Floor, KIIT Campus"></div>
+      </div>
+      <div class="form-row">
+        <div class="form-group"><label>Created By</label><input id="po-created-by" value="Library Procurement Officer"></div>
+        <div class="form-group"><label>Terms</label><input id="po-terms" value="Payment via UPI within 2 days of collection."></div>
+      </div>
+      <hr class="sep">
+      <div style="font-weight:600;font-size:13px;margin-bottom:10px">PO Line Items (from Request)</div>
+      <div id="po-lines"></div>
+    </div>
+    <div class="modal-foot">
+      <button class="btn btn-ghost" onclick="closeModal('modal-po')">Cancel</button>
+      <button class="btn btn-primary" onclick="submitPO()">Issue PO →</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══ MODAL: Post GR ══ -->
+<div class="modal-overlay" id="modal-gr">
+  <div class="modal">
+    <div class="modal-head">
+      <div>
+        <div class="modal-title">Post Goods Receipt</div>
+        <span class="modal-step-tag">Step 4 — MIGO mvt 101</span>
+      </div>
+      <button class="close-btn" onclick="closeModal('modal-gr')">×</button>
+    </div>
+    <div class="modal-body">
+      <div class="form-row">
+        <div class="form-group"><label>GR Date *</label><input id="gr-date" type="date"></div>
+        <div class="form-group"><label>Received By *</label><input id="gr-by" value="Library Staff — Mohan Kumar"></div>
+      </div>
+      <div class="form-row full">
+        <div class="form-group"><label>Remarks</label><input id="gr-remarks" placeholder="Condition notes, any rejection reason..."></div>
+      </div>
+      <hr class="sep">
+      <div style="font-weight:600;font-size:13px;margin-bottom:10px">Books Received — verify condition at counter</div>
+      <div id="gr-lines"></div>
+    </div>
+    <div class="modal-foot">
+      <button class="btn btn-ghost" onclick="closeModal('modal-gr')">Cancel</button>
+      <button class="btn btn-primary" onclick="submitGR()">Post GR →</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══ MODAL: Post Invoice ══ -->
+<div class="modal-overlay" id="modal-invoice">
+  <div class="modal">
+    <div class="modal-head">
+      <div>
+        <div class="modal-title">Student Payment Invoice</div>
+        <span class="modal-step-tag">Step 5 — MIRO + 3-Way Match</span>
+      </div>
+      <button class="close-btn" onclick="closeModal('modal-invoice')">×</button>
+    </div>
+    <div class="modal-body">
+      <div class="form-row">
+        <div class="form-group"><label>Student Receipt No.</label><input id="inv-ref" placeholder="e.g. STU-2025-001"></div>
+        <div class="form-group"><label>Payment Mode</label>
+          <select id="inv-mode"><option>UPI</option><option>Cash</option><option>Bank Transfer</option><option>Cheque</option></select>
+        </div>
+      </div>
+      <div class="form-row full">
+        <div class="form-group"><label>Remarks</label><input id="inv-remarks" placeholder="e.g. Payment for DSA book in good condition"></div>
+      </div>
+      <hr class="sep">
+      <div style="font-weight:600;font-size:13px;margin-bottom:4px">Invoice Lines — enter amounts student claims</div>
+      <div style="font-size:11px;color:var(--muted);font-family:var(--mono);margin-bottom:10px">💡 Change unit price to test 3-way match price variance detection</div>
+      <div id="invoice-lines"></div>
+    </div>
+    <div class="modal-foot">
+      <button class="btn btn-ghost" onclick="closeModal('modal-invoice')">Cancel</button>
+      <button class="btn btn-primary" onclick="submitInvoice()">Post Invoice →</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══ Toast ══ -->
+<div class="toast" id="toast">
+  <span id="toast-icon" style="font-size:16px;flex-shrink:0">✓</span>
+  <div><div id="toast-title" style="font-weight:600;margin-bottom:2px"></div><div id="toast-msg" style="color:var(--muted);font-size:12px"></div></div>
+</div>
+
+<script>
+// ── State ─────────────────────────────────────────────────
+const API = '/api';
+let currentPRId = null, currentPOId = null, currentGRId = null;
+let books = [], students = [];
+
+// ── Init ──────────────────────────────────────────────────
+document.addEventListener('DOMContentLoaded', async () => {
+  const d = new Date().toISOString().split('T')[0];
+  ['gr-date'].forEach(id => { const el=document.getElementById(id); if(el) el.value=d; });
+  document.getElementById('po-date').value = new Date(Date.now()+2*86400000).toISOString().split('T')[0];
+  await Promise.all([loadStudents(), loadBooks()]);
+  loadDashboard();
+});
+
+// ── Navigation ────────────────────────────────────────────
+const pageLoaders = { dashboard:loadDashboard, pr:loadPRs, po:loadPOs, gr:loadGRs, invoice:loadInvoices, students:loadStudents, books:loadBooks, pricing:loadPricing, inventory:loadInventory, profit:loadProfit, audit:loadAudit };
+
+function nav(name, el) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+  document.getElementById(`page-${name}`).classList.add('active');
+  el.classList.add('active');
+  if(pageLoaders[name]) pageLoaders[name]();
+}
+
+// ── API ───────────────────────────────────────────────────
+async function api(method, path, body) {
+  const res = await fetch(`${API}${path}`, {
+    method, headers:{'Content-Type':'application/json'},
+    body: body ? JSON.stringify(body) : undefined
+  });
+  const data = await res.json();
+  if(!res.ok) throw new Error(data.error?.message || 'Request failed');
+  return data;
+}
+
+// ── Toast ─────────────────────────────────────────────────
+function toast(type, title, msg) {
+  const t = document.getElementById('toast');
+  document.getElementById('toast-title').textContent = title;
+  document.getElementById('toast-msg').textContent = msg || '';
+  document.getElementById('toast-icon').textContent = type==='success' ? '✓' : '✗';
+  t.className = `toast show ${type}`;
+  setTimeout(() => t.classList.remove('show'), 4500);
+}
+
+// ── Helpers ───────────────────────────────────────────────
+function inr(v) { return '₹' + parseFloat(v||0).toLocaleString('en-IN',{minimumFractionDigits:2,maximumFractionDigits:2}); }
+
+function condBadge(c) {
+  const map = {NEW:'b-new',GOOD:'b-good',WORN:'b-worn'};
+  return `<span class="badge ${map[c]||'b-grey'}">${c||'—'}</span>`;
+}
+
+function statusBadge(s) {
+  const map = {PENDING:'b-pending',APPROVED:'b-approved',REJECTED:'b-rejected',PO_CREATED:'b-purple',OPEN:'b-open',GR_POSTED:'b-posted',INVOICE_POSTED:'b-paid',POSTED:'b-posted',MATCHED:'b-matched',VARIANCE:'b-variance',BLOCKED:'b-blocked',PAID:'b-paid',ACTIVE:'b-approved'};
+  return `<span class="badge ${map[s]||'b-grey'}">${s||'—'}</span>`;
+}
+
+// ── Load Data ─────────────────────────────────────────────
+async function loadDashboard() {
+  try {
+    const d = await api('GET','/getDashboardStats()');
+    const v = d.value||d;
+    document.getElementById('k-prs').textContent = v.totalPRs??0;
+    document.getElementById('k-pending').textContent = v.pendingPRs??0;
+    document.getElementById('k-pos').textContent = v.totalPOs??0;
+    document.getElementById('k-grs').textContent = v.totalGRs??0;
+    document.getElementById('k-invs').textContent = v.pendingPayments??0;
+    document.getElementById('k-spend').textContent = inr(v.totalSpend);
+    document.getElementById('k-profit').textContent = inr(v.grossProfit);
+    document.getElementById('k-students').textContent = v.activeStudents??0;
+    document.getElementById('pr-badge').textContent = v.pendingPRs??0;
+  } catch(e) {}
+  loadAuditRecent();
+}
+
+async function loadAuditRecent() {
+  try {
+    const d = await api('GET','/AuditLog?$orderby=createdAt desc&$top=5');
+    const rows = (d.value||[]).map(a => `<tr>
+      <td class="mono" style="font-size:11px;color:var(--muted)">${new Date(a.createdAt||a.timestamp).toLocaleString('en-IN')}</td>
+      <td><span class="badge b-grey">${a.documentType}</span></td>
+      <td class="mono" style="color:var(--accent)">${a.documentNo}</td>
+      <td>${statusBadge(a.action)}</td>
+      <td>${a.performedBy}</td>
+      <td style="color:var(--muted);font-size:12px">${a.description}</td>
+    </tr>`).join('');
+    document.getElementById('audit-recent').innerHTML = rows || '<tr class="empty-row"><td colspan="6">No activity yet</td></tr>';
+  } catch(e) {}
+}
+
+async function loadStudents() {
+  try {
+    const d = await api('GET','/Students?$orderby=studentCode');
+    students = d.value||[];
+    const tbody = document.getElementById('students-table');
+    if(tbody) tbody.innerHTML = students.map(s => `<tr>
+      <td class="mono">${s.studentCode}</td>
+      <td style="font-weight:600">${s.name}</td>
+      <td class="mono">${s.rollNumber}</td>
+      <td>${s.department}</td>
+      <td class="mono">${s.semester}</td>
+      <td class="mono">${s.totalSold}</td>
+      <td class="val-big">${inr(s.totalEarned)}</td>
+      <td><span style="color:var(--gold);font-family:var(--mono)">★ ${s.rating}</span></td>
+      <td>${statusBadge(s.status)}</td>
+    </tr>`).join('') || '<tr class="empty-row"><td colspan="9">No students</td></tr>';
+    // Populate PO student dropdown
+    const sel = document.getElementById('po-student');
+    if(sel) sel.innerHTML = students.map(s=>`<option value="${s.ID}">${s.studentCode} — ${s.name} (${s.department})</option>`).join('');
+  } catch(e) {}
+}
+
+async function loadBooks() {
+  try {
+    const d = await api('GET','/Books?$orderby=subject');
+    books = d.value||[];
+    const tbody = document.getElementById('books-table');
+    if(tbody) tbody.innerHTML = books.map(b => `<tr>
+      <td class="mono" style="font-size:11px">${b.isbn}</td>
+      <td style="font-weight:600">${b.title}</td>
+      <td style="color:var(--muted)">${b.author}</td>
+      <td>${b.subject}</td>
+      <td class="mono">${b.semester}</td>
+      <td class="val-big">${inr(b.mrp)}</td>
+      <td class="mono" style="color:${b.currentStock>0?'var(--green)':'var(--muted)'}">${b.currentStock}</td>
+      <td class="mono">${b.totalPurchased}</td>
+      <td>${statusBadge(b.status)}</td>
+    </tr>`).join('') || '<tr class="empty-row"><td colspan="9">No books</td></tr>';
+    // Populate pricing calculator
+    const sel = document.getElementById('calc-book');
+    if(sel) sel.innerHTML = `<option value="">-- Select Book --</option>` + books.map(b=>`<option value="${b.ID}" data-mrp="${b.mrp}">${b.title}</option>`).join('');
+  } catch(e) {}
+}
+
+async function loadPRs() {
+  const tbody = document.getElementById('pr-table');
+  tbody.innerHTML = '<tr class="empty-row"><td colspan="8">Loading…</td></tr>';
+  try {
+    const d = await api('GET','/PurchaseRequests?$expand=items&$orderby=prDate desc');
+    const prs = d.value||[];
+    tbody.innerHTML = prs.map(pr => `<tr>
+      <td class="mono" style="color:var(--accent)">${pr.prNumber}</td>
+      <td>${pr.prDate}</td>
+      <td>${pr.requestedBy}</td>
+      <td class="mono">Sem ${pr.semester}</td>
+      <td>${(pr.items||[]).length} books</td>
+      <td class="val-big">${inr(pr.totalValue)}</td>
+      <td>${statusBadge(pr.status)}</td>
+      <td>
+        ${pr.status==='PENDING'?`<button class="btn btn-green btn-sm" onclick="openApprove('${pr.ID}','${pr.prNumber}',${pr.totalValue})">Approve</button>`:''}
+        ${pr.status==='APPROVED'?`<button class="btn btn-primary btn-sm" onclick="openCreatePO('${pr.ID}')">Create PO</button>`:''}
+      </td>
+    </tr>`).join('') || '<tr class="empty-row"><td colspan="8">No requests yet</td></tr>';
+  } catch(e) { tbody.innerHTML = `<tr class="empty-row"><td colspan="8">Error: ${e.message}</td></tr>`; }
+}
+
+async function loadPOs() {
+  const tbody = document.getElementById('po-table');
+  tbody.innerHTML = '<tr class="empty-row"><td colspan="9">Loading…</td></tr>';
+  try {
+    const d = await api('GET','/PurchaseOrders?$expand=student,items&$orderby=poDate desc');
+    const pos = d.value||[];
+    tbody.innerHTML = pos.map(po => `<tr>
+      <td class="mono" style="color:var(--accent)">${po.poNumber}</td>
+      <td>${po.poDate}</td>
+      <td>${po.student?.name||'—'}</td>
+      <td>${po.collectDate||'—'}</td>
+      <td class="val-big">${inr(po.totalValue)}</td>
+      <td>${po.grPosted?'<span class="text-green">✓</span>':'<span class="text-muted">—</span>'}</td>
+      <td>${po.invoicePosted?'<span class="text-green">✓</span>':'<span class="text-muted">—</span>'}</td>
+      <td>${statusBadge(po.status)}</td>
+      <td>
+        ${!po.grPosted?`<button class="btn btn-primary btn-sm" onclick="openGR('${po.ID}')">Post GR</button>`:''}
+        ${po.grPosted&&!po.invoicePosted?`<button class="btn btn-ghost btn-sm" onclick="openInvoice('${po.ID}')">Pay Student</button>`:''}
+      </td>
+    </tr>`).join('') || '<tr class="empty-row"><td colspan="9">No POs yet</td></tr>';
+  } catch(e) { tbody.innerHTML = `<tr class="empty-row"><td colspan="9">Error: ${e.message}</td></tr>`; }
+}
+
+async function loadGRs() {
+  const tbody = document.getElementById('gr-table');
+  tbody.innerHTML = '<tr class="empty-row"><td colspan="8">Loading…</td></tr>';
+  try {
+    const d = await api('GET','/GoodsReceipts?$expand=po,student&$orderby=grDate desc');
+    const grs = d.value||[];
+    tbody.innerHTML = grs.map(gr => `<tr>
+      <td class="mono" style="color:var(--accent)">${gr.grNumber}</td>
+      <td>${gr.grDate}</td>
+      <td class="mono">${gr.po?.poNumber||'—'}</td>
+      <td>${gr.student?.name||'—'}</td>
+      <td>${gr.receivedBy}</td>
+      <td><span class="badge b-purple">${gr.movementType}</span></td>
+      <td class="val-big">${inr(gr.totalValue)}</td>
+      <td>${statusBadge(gr.status)}</td>
+    </tr>`).join('') || '<tr class="empty-row"><td colspan="8">No GRs yet</td></tr>';
+  } catch(e) { tbody.innerHTML = `<tr class="empty-row"><td colspan="8">Error: ${e.message}</td></tr>`; }
+}
+
+async function loadInvoices() {
+  const tbody = document.getElementById('invoice-table');
+  tbody.innerHTML = '<tr class="empty-row"><td colspan="10">Loading…</td></tr>';
+  try {
+    const d = await api('GET','/Invoices?$expand=po,student&$orderby=invoiceDate desc');
+    const invs = d.value||[];
+    tbody.innerHTML = invs.map(inv => `<tr>
+      <td class="mono" style="color:var(--accent)">${inv.invoiceNumber}</td>
+      <td>${inv.invoiceDate}</td>
+      <td>${inv.student?.name||'—'}</td>
+      <td class="mono">${inv.po?.poNumber||'—'}</td>
+      <td class="val-big">${inr(inv.grossAmount)}</td>
+      <td class="mono">${inv.paymentMode}</td>
+      <td>${statusBadge(inv.matchStatus)}</td>
+      <td>${statusBadge(inv.status)}</td>
+      <td>${inv.paymentDueDate||'—'}</td>
+      <td>${inv.status==='PENDING'||inv.status==='BLOCKED'?`<button class="btn btn-green btn-sm" onclick="payInvoice('${inv.ID}','${inv.invoiceNumber}')">Pay ₹${parseFloat(inv.grossAmount).toFixed(0)}</button>`:''}</td>
+    </tr>`).join('') || '<tr class="empty-row"><td colspan="10">No invoices yet</td></tr>';
+  } catch(e) { tbody.innerHTML = `<tr class="empty-row"><td colspan="10">Error: ${e.message}</td></tr>`; }
+}
+
+async function loadPricing() {
+  await loadBooks();
+  const tbody = document.getElementById('pricing-table');
+  tbody.innerHTML = books.map(b => {
+    const n=calcPriceLocal(b.mrp,'NEW'), g=calcPriceLocal(b.mrp,'GOOD'), w=calcPriceLocal(b.mrp,'WORN');
+    return `<tr>
+      <td style="font-weight:600">${b.title}</td>
+      <td class="val-big">${inr(b.mrp)}</td>
+      <td style="color:var(--red);font-family:var(--mono)">${inr(n.buy)}</td>
+      <td style="color:var(--red);font-family:var(--mono)">${inr(g.buy)}</td>
+      <td style="color:var(--red);font-family:var(--mono)">${inr(w.buy)}</td>
+      <td style="color:var(--green);font-family:var(--mono)">${inr(n.resell)}</td>
+      <td style="color:var(--green);font-family:var(--mono)">${inr(g.resell)}</td>
+      <td style="color:var(--green);font-family:var(--mono)">${inr(w.resell)}</td>
+    </tr>`;
+  }).join('') || '<tr class="empty-row"><td colspan="8">No books</td></tr>';
+}
+
+function calcPriceLocal(mrp, cond) {
+  const p = {NEW:{b:80,r:90},GOOD:{b:60,r:70},WORN:{b:40,r:50}}[cond]||{b:60,r:70};
+  const buy = Math.round(mrp*p.b/100*100)/100;
+  const resell = Math.round(mrp*p.r/100*100)/100;
+  return { buy, resell, margin: resell-buy };
+}
+
+async function loadInventory() {
+  const tbody = document.getElementById('inventory-table');
+  try {
+    const d = await api('GET','/ResaleInventory?$expand=book&$orderby=condition');
+    tbody.innerHTML = (d.value||[]).map(i => `<tr>
+      <td style="font-weight:600">${i.book?.title||'—'}</td>
+      <td>${condBadge(i.condition)}</td>
+      <td class="mono">${i.quantity}</td>
+      <td style="color:var(--red);font-family:var(--mono)">${inr(i.purchasePrice)}</td>
+      <td style="color:var(--green);font-family:var(--mono)">${inr(i.resalePrice)}</td>
+      <td style="color:var(--gold);font-family:var(--mono)">${inr(i.resalePrice-i.purchasePrice)}</td>
+      <td class="val-big">${inr(i.potentialMargin)}</td>
+      <td>${statusBadge(i.status)}</td>
+    </tr>`).join('') || '<tr class="empty-row"><td colspan="8">No inventory yet — post a GR first</td></tr>';
+  } catch(e) { tbody.innerHTML = `<tr class="empty-row"><td colspan="8">Error: ${e.message}</td></tr>`; }
+}
+
+async function loadProfit() {
+  try {
+    const d = await api('GET','/getProfitReport()');
+    const rows = d.value||[];
+    document.getElementById('profit-table').innerHTML = rows.map(r => `<tr>
+      <td style="font-weight:600">${r.bookTitle}</td>
+      <td>${condBadge(r.condition)}</td>
+      <td class="mono">${r.qty}</td>
+      <td style="color:var(--red);font-family:var(--mono)">${inr(r.buyPrice)}</td>
+      <td style="color:var(--green);font-family:var(--mono)">${inr(r.resalePrice)}</td>
+      <td style="color:var(--gold);font-family:var(--mono)">${inr(r.margin)}</td>
+      <td class="val-big text-green">${inr(r.totalProfit)}</td>
+    </tr>`).join('') || '<tr class="empty-row"><td colspan="7">No data yet</td></tr>';
+  } catch(e) {}
+}
+
+async function loadAudit() {
+  try {
+    const d = await api('GET','/AuditLog?$orderby=createdAt desc&$top=50');
+    document.getElementById('audit-table').innerHTML = (d.value||[]).map(a => `<tr>
+      <td class="mono" style="font-size:11px;color:var(--muted)">${new Date(a.createdAt||a.timestamp).toLocaleString('en-IN')}</td>
+      <td><span class="badge b-grey">${a.documentType}</span></td>
+      <td class="mono" style="color:var(--accent)">${a.documentNo}</td>
+      <td>${statusBadge(a.action)}</td>
+      <td>${a.performedBy}</td>
+      <td style="color:var(--muted);font-size:12px">${a.description}</td>
+    </tr>`).join('') || '<tr class="empty-row"><td colspan="6">No audit entries</td></tr>';
+  } catch(e) {}
+}
+
+// ── PR Line Management ────────────────────────────────────
+let calcCond = 'GOOD';
+function addPRLine() {
+  const c = document.getElementById('pr-lines');
+  const idx = c.children.length + 1;
+  const opts = books.map(b=>`<option value="${b.ID}" data-mrp="${b.mrp}">${b.title} (₹${b.mrp})</option>`).join('');
+  const div = document.createElement('div');
+  div.className = 'item-line';
+  div.innerHTML = `
+    <div class="item-line-head"><span class="line-num">Line ${idx*10}</span><button class="remove-line" onclick="this.closest('.item-line').remove()">×</button></div>
+    <div class="form-row three">
+      <div class="form-group"><label>Book *</label><select class="pr-book" onchange="fillBookDetails(this)">${opts}</select></div>
+      <div class="form-group"><label>Condition</label>
+        <div class="cond-row">
+          <div class="cond-pill" onclick="selectLineCond('NEW',this)">📗 NEW</div>
+          <div class="cond-pill selected-GOOD" data-cond="GOOD" onclick="selectLineCond('GOOD',this)">📙 GOOD</div>
+          <div class="cond-pill" onclick="selectLineCond('WORN',this)">📕 WORN</div>
+        </div>
+        <input type="hidden" class="pr-cond" value="GOOD">
+      </div>
+      <div class="form-group"><label>Quantity</label><input class="pr-qty" type="number" value="2" min="1" oninput="calcLineTV(this)"></div>
+    </div>
+    <div class="form-row">
+      <div class="form-group"><label>Description</label><input class="pr-desc" type="text" placeholder="Book title or notes"></div>
+      <div class="form-group"><label>Est. Price (₹) — auto from Info Record</label><input class="pr-price" type="number" value="0" step="0.01" oninput="calcLineTV(this)"></div>
+    </div>
+    <div class="line-total">Total: <span class="lt-val">₹0.00</span></div>`;
+  c.appendChild(div);
+  fillBookDetails(div.querySelector('.pr-book'));
+}
+
+function selectLineCond(cond, el) {
+  const line = el.closest('.item-line');
+  line.querySelectorAll('.cond-pill').forEach(p => p.className = 'cond-pill');
+  el.className = `cond-pill selected-${cond}`;
+  line.querySelector('.pr-cond').value = cond;
+  fillBookDetails(line.querySelector('.pr-book'));
+}
+
+function fillBookDetails(sel) {
+  const line = sel.closest('.item-line');
+  const book = books.find(b => b.ID === sel.value);
+  if(!book) return;
+  const cond = line.querySelector('.pr-cond').value || 'GOOD';
+  const p = calcPriceLocal(book.mrp, cond);
+  line.querySelector('.pr-price').value = p.buy.toFixed(2);
+  line.querySelector('.pr-desc').value = book.title;
+  calcLineTV(line.querySelector('.pr-qty'));
+}
+
+function calcLineTV(el) {
+  const line = el.closest('.item-line');
+  const qty = parseFloat(line.querySelector('.pr-qty').value)||0;
+  const price = parseFloat(line.querySelector('.pr-price').value)||0;
+  line.querySelector('.lt-val').textContent = inr(qty*price);
+}
+
+// ── Pricing calculator ────────────────────────────────────
+let selectedCalcCond = null;
+function selectCalcCond(cond, el) {
+  selectedCalcCond = cond;
+  document.querySelectorAll('[onclick^="selectCalcCond"]').forEach(p=>p.className='cond-pill');
+  el.className = `cond-pill selected-${cond}`;
+  calcPreview();
+}
+
+function calcPreview() {
+  const sel = document.getElementById('calc-book');
+  if(!sel.value || !selectedCalcCond) return;
+  const mrp = parseFloat(sel.options[sel.selectedIndex].dataset.mrp)||0;
+  const p = calcPriceLocal(mrp, selectedCalcCond);
+  document.getElementById('cp-mrp').textContent = inr(mrp);
+  document.getElementById('cp-buy').textContent = inr(p.buy);
+  document.getElementById('cp-resell').textContent = inr(p.resell);
+  document.getElementById('cp-margin').textContent = inr(p.margin);
+  document.getElementById('calc-preview').className = 'pricing-preview show';
+}
+
+// ── Submit PR ─────────────────────────────────────────────
+async function submitPR() {
+  const lines = document.querySelectorAll('#pr-lines .item-line');
+  if(!lines.length) return toast('error','No items','Add at least one book line');
+  const items = Array.from(lines).map(l => ({
+    bookId: l.querySelector('.pr-book').value,
+    description: l.querySelector('.pr-desc').value,
+    condition: l.querySelector('.pr-cond').value,
+    quantity: parseInt(l.querySelector('.pr-qty').value),
+    estimatedPrice: parseFloat(l.querySelector('.pr-price').value)
+  }));
+  try {
+    await api('POST','/createPR',{
+      requestedBy: document.getElementById('pr-by').value,
+      purpose: document.getElementById('pr-purpose').value,
+      semester: parseInt(document.getElementById('pr-sem').value),
+      items
+    });
+    closeModal('modal-pr');
+    toast('success','Book Request Created!','PR submitted for approval');
+    loadPRs(); loadDashboard();
+  } catch(e) { toast('error','Error',e.message); }
+}
+
+// ── Approve PR ────────────────────────────────────────────
+function openApprove(id, num, val) {
+  currentPRId = id;
+  document.getElementById('approve-summary').innerHTML = `<div class="info-banner"><strong>PR: ${num}</strong> — Total: ${inr(val)}</div>`;
+  openModal('modal-approve');
+}
+
+async function doApprovePR() {
+  try {
+    await api('POST',`/PurchaseRequests(${currentPRId})/BookResaleService.approvePR`,{
+      approvedBy: document.getElementById('approve-by').value,
+      remarks: document.getElementById('approve-remarks').value
+    });
+    closeModal('modal-approve');
+    toast('success','PR Approved!','Now create a PO for a student seller');
+    loadPRs(); loadDashboard();
+  } catch(e) { toast('error','Error',e.message); }
+}
+
+async function doRejectPR() {
+  try {
+    await api('POST',`/PurchaseRequests(${currentPRId})/BookResaleService.rejectPR`,{
+      remarks: document.getElementById('approve-remarks').value || 'Not approved'
+    });
+    closeModal('modal-approve');
+    toast('error','PR Rejected','');
+    loadPRs(); loadDashboard();
+  } catch(e) { toast('error','Error',e.message); }
+}
+
+// ── Create PO ─────────────────────────────────────────────
+async function openCreatePO(prId) {
+  currentPRId = prId;
+  const d = await api('GET',`/PurchaseRequests(${prId})?$expand=items`);
+  const pr = d.value||d;
+  const items = pr.items||[];
+  document.getElementById('po-lines').innerHTML = items.map((item,i) => `
+    <div class="item-line">
+      <div class="item-line-head"><span class="line-num">Line ${(i+1)*10}</span><span style="font-size:12px;color:var(--muted)">${item.description}</span></div>
+      <input type="hidden" class="po-pritemid" value="${item.ID}">
+      <div class="form-row three">
+        <div class="form-group"><label>Qty (PR: ${item.quantity})</label><input class="po-qty" type="number" value="${item.quantity}" min="1"></div>
+        <div class="form-group"><label>Agreed Price (₹) (Est: ₹${item.estimatedPrice})</label><input class="po-price" type="number" value="${item.estimatedPrice}" step="0.01"></div>
+        <div class="form-group"><label>Condition</label>
+          <select class="po-cond"><option value="NEW">📗 NEW</option><option value="GOOD" ${item.condition==='GOOD'?'selected':''}>📙 GOOD</option><option value="WORN" ${item.condition==='WORN'?'selected':''}>📕 WORN</option></select>
+        </div>
+      </div>
+    </div>`).join('');
+  openModal('modal-po');
+}
+
+async function submitPO() {
+  const lines = document.querySelectorAll('#po-lines .item-line');
+  const items = Array.from(lines).map(l => ({
+    prItemId: l.querySelector('.po-pritemid').value,
+    quantity: parseInt(l.querySelector('.po-qty').value),
+    unitPrice: parseFloat(l.querySelector('.po-price').value),
+    condition: l.querySelector('.po-cond').value
+  }));
+  try {
+    await api('POST','/createPO',{
+      prId: currentPRId,
+      studentId: document.getElementById('po-student').value,
+      collectDate: document.getElementById('po-date').value,
+      collectionPoint: document.getElementById('po-location').value,
+      createdByName: document.getElementById('po-created-by').value,
+      terms: document.getElementById('po-terms').value,
+      items
+    });
+    closeModal('modal-po');
+    toast('success','PO Issued!','Purchase Order sent to student seller (ME21N)');
+    loadPOs(); loadPRs(); loadDashboard();
+  } catch(e) { toast('error','Error',e.message); }
+}
+
+// ── Post GR ───────────────────────────────────────────────
+async function openGR(poId) {
+  currentPOId = poId;
+  const d = await api('GET',`/PurchaseOrders(${poId})?$expand=items`);
+  const po = d.value||d;
+  document.getElementById('gr-lines').innerHTML = (po.items||[]).map((item,i) => `
+    <div class="item-line">
+      <div class="item-line-head"><span class="line-num">Line ${(i+1)*10}</span><span style="font-size:12px;color:var(--muted)">${item.description}</span></div>
+      <input type="hidden" class="gr-poitemid" value="${item.ID}">
+      <div class="form-row">
+        <div class="form-group"><label>Ordered: ${item.quantity} | Received Qty *</label><input class="gr-recv" type="number" value="${item.quantity}" min="0"></div>
+        <div class="form-group"><label>Rejected (condition fail)</label><input class="gr-rej" type="number" value="0" min="0"></div>
+        <div class="form-group"><label>Actual Condition</label>
+          <select class="gr-cond"><option value="NEW">📗 NEW</option><option value="GOOD" ${item.condition==='GOOD'?'selected':''}>📙 GOOD</option><option value="WORN" ${item.condition==='WORN'?'selected':''}>📕 WORN</option></select>
+        </div>
+        <div class="form-group"><label>Condition Notes</label><input class="gr-notes" placeholder="e.g. pages torn, good spine..."></div>
+      </div>
+      <div style="font-size:11px;color:var(--muted);font-family:var(--mono);margin-top:4px">💡 Receive less than ordered to simulate partial delivery</div>
+    </div>`).join('');
+  openModal('modal-gr');
+}
+
+async function submitGR() {
+  const lines = document.querySelectorAll('#gr-lines .item-line');
+  const items = Array.from(lines).map(l => ({
+    poItemId: l.querySelector('.gr-poitemid').value,
+    receivedQty: parseInt(l.querySelector('.gr-recv').value),
+    rejectedQty: parseInt(l.querySelector('.gr-rej').value)||0,
+    condition: l.querySelector('.gr-cond').value,
+    conditionNotes: l.querySelector('.gr-notes').value
+  }));
+  try {
+    const gr = await api('POST','/postGR',{
+      poId: currentPOId,
+      grDate: document.getElementById('gr-date').value,
+      receivedBy: document.getElementById('gr-by').value,
+      remarks: document.getElementById('gr-remarks').value,
+      items
+    });
+    currentGRId = (gr.value||gr).ID;
+    closeModal('modal-gr');
+    toast('success','GR Posted!','Books received — mvt 101 — stock updated');
+    loadGRs(); loadPOs(); loadBooks(); loadInventory(); loadDashboard();
+  } catch(e) { toast('error','Error',e.message); }
+}
+
+// ── Post Invoice ──────────────────────────────────────────
+async function openInvoice(poId) {
+  currentPOId = poId;
+  const d = await api('GET',`/PurchaseOrders(${poId})?$expand=items`);
+  const po = d.value||d;
+  const grd = await api('GET',`/GoodsReceipts?$filter=po_ID eq ${poId}&$top=1`);
+  if((grd.value||[]).length) currentGRId = grd.value[0].ID;
+  document.getElementById('invoice-lines').innerHTML = (po.items||[]).map((item,i) => `
+    <div class="item-line">
+      <div class="item-line-head"><span class="line-num">Line ${(i+1)*10}</span><span style="font-size:12px;color:var(--muted)">${item.description} — ${condBadge(item.condition)}</span></div>
+      <input type="hidden" class="inv-poitemid" value="${item.ID}">
+      <div class="form-row three">
+        <div class="form-group"><label>GR Qty: ${item.grQuantity}</label><input class="inv-qty" type="number" value="${item.grQuantity}" min="0"></div>
+        <div class="form-group"><label>Student's Price (₹) — PO: ₹${item.unitPrice}</label><input class="inv-price" type="number" value="${item.unitPrice}" step="0.01"></div>
+        <div class="form-group"><label>Tax % (Books = 0%)</label><input class="inv-tax" type="number" value="0" readonly style="background:var(--cream)"></div>
+      </div>
+      <div style="font-size:11px;color:var(--muted);font-family:var(--mono);margin-top:4px">💡 Change price to simulate price variance (e.g. ₹520 vs PO ₹510)</div>
+    </div>`).join('');
+  openModal('modal-invoice');
+}
+
+async function submitInvoice() {
+  const lines = document.querySelectorAll('#invoice-lines .item-line');
+  const items = Array.from(lines).map(l => ({
+    poItemId: l.querySelector('.inv-poitemid').value,
+    invoicedQty: parseInt(l.querySelector('.inv-qty').value),
+    unitPrice: parseFloat(l.querySelector('.inv-price').value)
+  }));
+  try {
+    const inv = await api('POST','/postInvoice',{
+      poId: currentPOId, grId: currentGRId,
+      vendorInvoiceNo: document.getElementById('inv-ref').value || `STU-${Date.now()}`,
+      invoiceDate: new Date().toISOString().split('T')[0],
+      paymentMode: document.getElementById('inv-mode').value,
+      items,
+      remarks: document.getElementById('inv-remarks').value
+    });
+    const invData = inv.value||inv;
+    closeModal('modal-invoice');
+    const matched = invData.matchStatus === 'MATCHED';
+    toast(matched?'success':'error',
+      matched?'Invoice Posted — 3-Way Match ✓':'Invoice Posted — Variance Detected!',
+      matched?`Cleared for payment via ${invData.paymentMode}`:`Price variance found — invoice ${invData.status}`);
+    loadInvoices(); loadPOs(); loadDashboard();
+  } catch(e) { toast('error','Error',e.message); }
+}
+
+async function payInvoice(invId, invNo) {
+  const mode = document.getElementById ? 'UPI' : 'UPI';
+  try {
+    await api('POST',`/Invoices(${invId})/BookResaleService.approvePayment`,{ paymentMode:'UPI' });
+    toast('success','Payment Sent! 💰',`${invNo} — Student paid via UPI`);
+    loadInvoices(); loadStudents(); loadDashboard();
+  } catch(e) { toast('error','Error',e.message); }
+}
+
+// ── Modal helpers ─────────────────────────────────────────
+function openModal(id){ document.getElementById(id).classList.add('open'); }
+function closeModal(id){ document.getElementById(id).classList.remove('open'); }
+document.querySelectorAll('.modal-overlay').forEach(m => {
+  m.addEventListener('click', e => { if(e.target===m) m.classList.remove('open'); });
+});
+</script>
+</body>
+</html>

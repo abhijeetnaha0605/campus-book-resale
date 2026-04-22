@@ -1,0 +1,8 @@
+{
+  "welcomeFile": "/app/index.html",
+  "authenticationMethod": "none",
+  "routes": [
+    { "source":"^/api/(.*)$", "destination":"srv-api", "authenticationType":"none" },
+    { "source":"^/(.*)$",     "localDir":"webapp",     "authenticationType":"none" }
+  ]
+}

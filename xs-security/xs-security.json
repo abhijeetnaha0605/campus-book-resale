@@ -1,0 +1,18 @@
+{
+  "xsappname": "campus-book-resale",
+  "tenant-mode": "dedicated",
+  "scopes": [
+    { "name": "$XSAPPNAME.admin",  "description": "Admin — full access" },
+    { "name": "$XSAPPNAME.buyer",  "description": "Buyer — procurement workflow" },
+    { "name": "$XSAPPNAME.viewer", "description": "Viewer — read only" }
+  ],
+  "role-templates": [
+    { "name":"admin",  "scope-references":["$XSAPPNAME.admin"]  },
+    { "name":"buyer",  "scope-references":["$XSAPPNAME.buyer"]  },
+    { "name":"viewer", "scope-references":["$XSAPPNAME.viewer"] }
+  ],
+  "role-collections": [
+    { "name":"BookResale_Admin",  "role-template-references":["$XSAPPNAME.admin"]  },
+    { "name":"BookResale_Buyer",  "role-template-references":["$XSAPPNAME.buyer"]  }
+  ]
+}

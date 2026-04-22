@@ -1,0 +1,9 @@
+ID,isbn,title,author,subject,semester,department,mrp,currentStock,reservedStock,totalPurchased,totalResold,status
+b100000000000000000000000000000001,978-0-13-468599-1,Data Structures & Algorithms,Cormen / Leiserson,DSA,3,Computer Science,850.00,0,0,0,0,ACTIVE
+b100000000000000000000000000000002,978-0-07-063338-1,Database Management Systems,Ramakrishnan & Gehrke,DBMS,4,Computer Science,720.00,0,0,0,0,ACTIVE
+b100000000000000000000000000000003,978-93-5274-072-1,Operating System Concepts,Silberschatz & Galvin,OS,5,Computer Science,680.00,0,0,0,0,ACTIVE
+b100000000000000000000000000000004,978-0-13-235088-4,Computer Networks,Tanenbaum,CN,5,Computer Science,950.00,0,0,0,0,ACTIVE
+b100000000000000000000000000000005,978-0-07-170022-9,Signals & Systems,Oppenheim & Willsky,SS,4,Electronics,780.00,0,0,0,0,ACTIVE
+b100000000000000000000000000000006,978-93-325-4642-0,Engineering Mathematics Vol 2,B.S. Grewal,Math,3,All Departments,580.00,0,0,0,0,ACTIVE
+b100000000000000000000000000000007,978-0-07-352332-8,Microprocessors & Microcontrollers,Krishna,MP,5,Electronics,640.00,0,0,0,0,ACTIVE
+b100000000000000000000000000000008,978-0-13-110362-7,The C Programming Language,Kernighan & Ritchie,C Programming,2,Computer Science,450.00,0,0,0,0,ACTIVE

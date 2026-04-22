@@ -1,0 +1,8 @@
+node_modules/
+gen/
+*.sqlite
+*.db
+.env
+.DS_Store
+mta_archives/
+*.log

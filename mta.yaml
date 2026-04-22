@@ -1,0 +1,67 @@
+_schema-version: '3.1'
+ID: campus-book-resale
+version: 1.0.0
+description: "Campus Book Resale System — SAP BTP CAP | P2P Procure-to-Resale"
+
+parameters:
+  enable-parallel-deployments: true
+
+build-parameters:
+  before-all:
+    - builder: custom
+      commands:
+        - npx cds build --production
+
+modules:
+  - name: campus-book-resale-srv
+    type: nodejs
+    path: gen/srv
+    parameters:
+      buildpack: nodejs_buildpack
+    provides:
+      - name: srv-api
+        properties:
+          srv-url: ${default-url}
+    requires:
+      - name: campus-book-resale-db
+      - name: campus-book-resale-auth
+
+  - name: campus-book-resale-db-deployer
+    type: hdb
+    path: gen/db
+    parameters:
+      buildpack: nodejs_buildpack
+    requires:
+      - name: campus-book-resale-db
+
+  - name: campus-book-resale-app
+    type: approuter.nodejs
+    path: app/
+    parameters:
+      keep-existing-routes: true
+      memory: 256M
+    requires:
+      - name: srv-api
+        group: destinations
+        properties:
+          name: srv-api
+          url: ~{srv-url}
+          forwardAuthToken: true
+      - name: campus-book-resale-auth
+
+resources:
+  - name: campus-book-resale-db
+    type: com.sap.xs.hdi-container
+    parameters:
+      service: hana
+      service-plan: hdi-shared
+
+  - name: campus-book-resale-auth
+    type: org.cloudfoundry.managed-service
+    parameters:
+      service: xsuaa
+      service-plan: application
+      path: ./xs-security/xs-security.json
+      config:
+        xsappname: campus-book-resale-${org}-${space}
+        tenant-mode: dedicated

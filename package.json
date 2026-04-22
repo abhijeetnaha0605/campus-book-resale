@@ -1,0 +1,33 @@
+{
+  "name": "campus-book-resale",
+  "version": "1.0.0",
+  "description": "Campus Book Resale System — SAP CAP P2P Project | Students as Vendors, Books as Materials",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/your-username/campus-book-resale"
+  },
+  "engines": { "node": ">=18" },
+  "dependencies": {
+    "@sap/cds": "^7",
+    "@sap/cds-dk": "^7",
+    "express": "^4",
+    "better-sqlite3": "^9"
+  },
+  "devDependencies": {
+    "@sap/cds-dk": "^7"
+  },
+  "scripts": {
+    "start": "cds-serve",
+    "dev": "cds watch",
+    "build": "cds build --production",
+    "test": "node test/test-book-resale.js"
+  },
+  "cds": {
+    "requires": {
+      "db": {
+        "kind": "sqlite",
+        "credentials": { "database": "db.sqlite" }
+      }
+    }
+  }
+}
